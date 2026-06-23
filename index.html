@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agenda Escolar — Corcho de Tareas</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1>📌 Mi Corcho de Tareas</h1>
+    <p>Pega tus pendientes y ve avanzando</p>
+  </header>
+
+  <!-- FORMULARIO -->
+  <section class="formulario">
+    <h2>Nueva nota</h2>
+    <div class="fila">
+      <input type="text" id="input-nombre" placeholder="¿Qué hay que hacer?">
+      <input type="text" id="input-materia" placeholder="Materia">
+    </div>
+    <div class="fila">
+      <input type="date" id="input-fecha">
+      <select id="input-prioridad">
+        <option value="alta">🔴 Urgente</option>
+        <option value="media" selected>🟡 Normal</option>
+        <option value="baja">🟢 Sin prisa</option>
+      </select>
+    </div>
+    <button class="btn-agregar" onclick="agregarTarea()">📌 Pegar nota</button>
+  </section>
+
+  <!-- CONTROLES JSON -->
+  <div class="json-controles">
+    <button class="btn-exportar" onclick="exportarJSON()">Exportar JSON</button>
+    <label class="btn-importar">
+      Importar JSON
+      <input type="file" id="input-json" accept=".json" onchange="importarJSON(event)" style="display:none">
+    </label>
+    <button class="btn-limpiar" onclick="limpiarDatos()">Limpiar todo</button>
+  </div>
+
+  <!-- FILTROS -->
+  <div class="filtros">
+    <select id="filtro-materia">
+      <option value="">Todas las materias</option>
+    </select>
+    <select id="filtro-orden">
+      <option value="">Sin ordenar</option>
+      <option value="urgente">⏰ Más urgente primero</option>
+      <option value="prioridad">🔴 Por prioridad</option>
+    </select>
+  </div>
+
+  <!-- CORCHO -->
+  <div class="corcho">
+
+    <div class="seccion">
+      <div class="seccion-titulo">
+        <span class="cinta cinta-porhacer">Por hacer</span>
+        <span class="seccion-cnt" id="cnt-porhacer">0</span>
+      </div>
+      <div class="notas-area" id="col-porhacer"></div>
+    </div>
+
+    <div class="seccion">
+      <div class="seccion-titulo">
+        <span class="cinta cinta-enproceso">En proceso</span>
+        <span class="seccion-cnt" id="cnt-enproceso">0</span>
+      </div>
+      <div class="notas-area" id="col-enproceso"></div>
+    </div>
+
+    <div class="seccion">
+      <div class="seccion-titulo">
+        <span class="cinta cinta-terminado">Terminado</span>
+        <span class="seccion-cnt" id="cnt-terminado">0</span>
+      </div>
+      <div class="notas-area" id="col-terminado"></div>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
